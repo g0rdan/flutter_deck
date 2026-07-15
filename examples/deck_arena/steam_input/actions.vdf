@@ -1,0 +1,71 @@
+// flutter_deck_digest: a1640ceb21b09690a71252c31e203fa40b47516826090da0d531d5e2b7372303
+"In Game Actions"
+{
+  "actions"
+  {
+    "menu"
+    {
+      "title" "#Set_menu"
+      "Button"
+      {
+        "up"
+          "#Action_up"
+        "down"
+          "#Action_down"
+        "left"
+          "#Action_left"
+        "right"
+          "#Action_right"
+        "confirm"
+          "#Action_confirm"
+        "cancel"
+          "#Action_cancel"
+      }
+    }
+    "gameplay"
+    {
+      "title" "#Set_gameplay"
+      "Button"
+      {
+        "fire"
+          "#Action_fire"
+        "dash"
+          "#Action_dash"
+        "pause"
+          "#Action_pause"
+      }
+      "StickPadGyro"
+      {
+        "move"
+        {
+          "title" "#Action_move"
+          "input_mode" "joystick_move"
+        }
+        "aim"
+        {
+          "title" "#Action_aim"
+          "input_mode" "absolute_mouse"
+        }
+      }
+    }
+  }
+  "localization"
+  {
+    "english"
+    {
+      "Set_menu" "menu"
+      "Action_up" "Up"
+      "Action_down" "Down"
+      "Action_left" "Left"
+      "Action_right" "Right"
+      "Action_confirm" "Confirm"
+      "Action_cancel" "Back"
+      "Set_gameplay" "gameplay"
+      "Action_fire" "Fire"
+      "Action_dash" "Dash"
+      "Action_pause" "Pause"
+      "Action_move" "Move"
+      "Action_aim" "Aim"
+    }
+  }
+}

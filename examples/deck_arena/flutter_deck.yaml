@@ -1,0 +1,22 @@
+action_sets:
+  menu:
+    digital:
+      up: Up
+      down: Down
+      left: Left
+      right: Right
+      confirm: Confirm
+      cancel: Back
+  gameplay:
+    analog:
+      move:
+        label: Move
+        mode: joystick_move
+      aim:
+        label: Aim
+        mode: absolute_mouse
+    digital:
+      fire: Fire
+      dash: Dash
+      pause: Pause
+

@@ -41,6 +41,9 @@ Icon
 .pub/
 /build/
 pubspec.lock
+.fvm/flutter_sdk
+.flutter_deck/
+dist/
 
 # Symbolication related
 app.*.symbols
