@@ -40,13 +40,13 @@ manifest and official controller configurations through Steamworks.
 ```sh
 fvm flutter pub get
 cd examples/deck_arena
-fvm dart run flutter_deck_cli:flutter_deck generate
+fvm dart run decked_out_cli:decked_out generate
 fvm flutter build linux --release
-fvm dart run flutter_deck_cli:flutter_deck package \
+fvm dart run decked_out_cli:decked_out package \
   --bundle build/linux/x64/release/bundle \
   --output ../../dist/deck_arena
 ```
 
 The reference game defaults to the mock backend. Build or run it with
-`--dart-define=FLUTTER_DECK_USE_STEAM=true` for Steamworks integration.
+`--dart-define=DECKED_OUT_USE_STEAM=true` for Steamworks integration.
 

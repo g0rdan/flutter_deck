@@ -2,7 +2,7 @@ import 'package:deck_arena/generated/deck_actions.dart';
 import 'package:deck_arena/main.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_deck/flutter_deck.dart';
+import 'package:decked_out/decked_out.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const controller = DeckController(
@@ -11,9 +11,9 @@ const controller = DeckController(
 );
 
 void main() {
-  Future<(FlutterDeck, MockDeckBackend)> createRuntime() async {
+  Future<(DeckedOut, MockDeckBackend)> createRuntime() async {
     final backend = MockDeckBackend(controllers: [controller]);
-    final runtime = await FlutterDeck.initialize(
+    final runtime = await DeckedOut.initialize(
       backend: backend,
       catalog: DeckActions.catalog,
     );

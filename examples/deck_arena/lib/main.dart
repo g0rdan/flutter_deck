@@ -4,14 +4,14 @@ import 'dart:math' as math;
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_deck/flutter_deck.dart';
-import 'package:flutter_deck_flame/flutter_deck_flame.dart';
+import 'package:decked_out/decked_out.dart';
+import 'package:decked_out_flame/decked_out_flame.dart';
 
 import 'generated/deck_actions.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  const useSteam = bool.fromEnvironment('FLUTTER_DECK_USE_STEAM');
+  const useSteam = bool.fromEnvironment('DECKED_OUT_USE_STEAM');
   final backend = useSteam
       ? SteamDeckBackend()
       : MockDeckBackend(
@@ -24,7 +24,7 @@ Future<void> main() async {
           textEntryHandler: (request) async =>
               const DeckTextEntryAccepted('Deck Player'),
         );
-  final runtime = await FlutterDeck.initialize(
+  final runtime = await DeckedOut.initialize(
     backend: backend,
     catalog: DeckActions.catalog,
   );
@@ -36,7 +36,7 @@ enum ArenaScreen { menu, game, pause, settings }
 class DeckArenaApp extends StatefulWidget {
   const DeckArenaApp({required this.runtime, super.key});
 
-  final FlutterDeck runtime;
+  final DeckedOut runtime;
 
   @override
   State<DeckArenaApp> createState() => _DeckArenaAppState();
@@ -46,7 +46,7 @@ class _DeckArenaAppState extends State<DeckArenaApp> {
   ArenaScreen _screen = ArenaScreen.menu;
   String _playerName = 'Player';
   late final ArenaGame _game = ArenaGame(
-    flutterDeck: widget.runtime,
+    deckedOut: widget.runtime,
     onPauseRequested: _pauseFromGame,
   );
 
@@ -208,7 +208,7 @@ class _ControllerMenu extends StatelessWidget {
     this.useTicker = true,
   });
 
-  final FlutterDeck runtime;
+  final DeckedOut runtime;
   final String title;
   final String? subtitle;
   final List<Widget> children;
@@ -282,11 +282,11 @@ class _ControllerMenu extends StatelessWidget {
   }
 }
 
-final class ArenaGame extends FlameGame with FlutterDeckInput {
-  ArenaGame({required this.flutterDeck, required this.onPauseRequested});
+final class ArenaGame extends FlameGame with DeckedOutInput {
+  ArenaGame({required this.deckedOut, required this.onPauseRequested});
 
   @override
-  final FlutterDeck flutterDeck;
+  final DeckedOut deckedOut;
   final VoidCallback onPauseRequested;
   late final CircleComponent _player;
   Vector2 _aim = Vector2(1, 0);
@@ -341,7 +341,7 @@ final class ArenaGame extends FlameGame with FlutterDeckInput {
       _player.position += Vector2(movement.x, movement.y) * 80;
       final controller = deckInput.activeController;
       if (controller != null) {
-        flutterDeck.backend.haptic(
+        deckedOut.backend.haptic(
           controller.handle,
           DeckHapticRequest(
             intensity: 0.55,

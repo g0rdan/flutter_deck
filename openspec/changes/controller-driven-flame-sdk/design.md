@@ -31,7 +31,7 @@ The Steamworks SDK is not assumed to be publicly vendored by this repository. Fu
 
 ### Use a small package workspace with an optional Flame adapter
 
-The implementation will start with `packages/flutter_deck`, `packages/flutter_deck_flame`, and `packages/flutter_deck_cli`, plus `examples/deck_arena`. The base package owns models, backend selection, generated action types, controller UI primitives, and the Linux native integration. The Flame package depends on the base package and only adds game-loop coordination.
+The implementation will start with `packages/decked_out`, `packages/decked_out_flame`, and `packages/decked_out_cli`, plus `examples/deck_arena`. The base package owns models, backend selection, generated action types, controller UI primitives, and the Linux native integration. The Flame package depends on the base package and only adds game-loop coordination.
 
 This avoids forcing Flame into ordinary Flutter applications and avoids premature fragmentation into many packages. A larger federated plugin layout can be introduced when another native platform is implemented.
 
@@ -43,7 +43,7 @@ The native Linux implementation will wrap the C++ Steamworks API behind a narrow
 
 ### Generate Dart actions and the Steam manifest from YAML
 
-The project-level `flutter_deck.yaml` file will be the single source for action sets, localized labels, action kind, and Steam input mode. `flutter_deck generate` will parse and validate it, then deterministically produce typed Dart identifiers and the Steam Input VDF manifest. Generated files include a source digest; validation fails when output is missing or stale.
+The project-level `decked_out.yaml` file will be the single source for action sets, localized labels, action kind, and Steam input mode. `decked_out generate` will parse and validate it, then deterministically produce typed Dart identifiers and the Steam Input VDF manifest. Generated files include a source digest; validation fails when output is missing or stale.
 
 Hand-maintained Dart strings and VDF were rejected because drift would usually be detected only on hardware. Dart annotations were also rejected for the first version because Steam metadata and localization are build inputs rather than runtime code concerns.
 
@@ -71,7 +71,7 @@ The repository will contain the wrapper and build configuration but not assume t
 
 ### Validate a bundle without claiming certification
 
-`flutter_deck validate` checks the action manifest, generated-source digest, App ID development configuration, Linux architecture, required native libraries, executable bit, bundle layout, and reference resolution configuration. `flutter_deck package` copies a release bundle and required redistributables into a deterministic staging directory without modifying the source build.
+`decked_out validate` checks the action manifest, generated-source digest, App ID development configuration, Linux architecture, required native libraries, executable bit, bundle layout, and reference resolution configuration. `decked_out package` copies a release bundle and required redistributables into a deterministic staging directory without modifying the source build.
 
 The validator reports errors for conditions that prevent execution and warnings for Deck experience recommendations. It does not label a title Verified or Playable.
 
@@ -96,6 +96,6 @@ Rollback consists of removing the new packages and example; no existing runtime 
 
 - Which Steamworks SDK versions and Flutter stable versions will define the initial supported compatibility matrix?
 - Can the required Steamworks redistributable be included in published package fixtures, or must every developer provide it locally?
-- Should `flutter_deck package` emit SteamPipe build scripts in the first release or only a depot-ready directory?
+- Should `decked_out package` emit SteamPipe build scripts in the first release or only a depot-ready directory?
 - Which controller should become active when several controllers provide input simultaneously?
 

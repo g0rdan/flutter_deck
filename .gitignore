@@ -42,7 +42,7 @@ Icon
 /build/
 pubspec.lock
 .fvm/flutter_sdk
-.flutter_deck/
+.decked_out/
 dist/
 
 # Symbolication related

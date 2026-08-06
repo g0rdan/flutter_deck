@@ -1,6 +1,6 @@
-# Flutter Deck
+# Decked Out
 
-Flutter Deck is an opt-in SDK for building controller-first Flutter and Flame
+Decked Out is an opt-in SDK for building controller-first Flutter and Flame
 games for Steam Deck. It provides semantic Steam Input actions, controller-aware
 Flutter UI, a Flame game-loop adapter, and Linux build tooling.
 
@@ -22,9 +22,9 @@ This repository does not grant redistribution rights.
 
 ## Workspace
 
-- `packages/flutter_deck`: core runtime, Linux FFI backend, and Flutter UI
-- `packages/flutter_deck_flame`: Flame update-loop integration
-- `packages/flutter_deck_cli`: manifest generation, validation, and packaging
+- `packages/decked_out`: core runtime, Linux FFI backend, and Flutter UI
+- `packages/decked_out_flame`: Flame update-loop integration
+- `packages/decked_out_cli`: manifest generation, validation, and packaging
 - `examples/deck_arena`: controller-driven twin-stick reference game
 
 Run checks with:

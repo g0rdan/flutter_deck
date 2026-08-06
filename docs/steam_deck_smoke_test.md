@@ -29,7 +29,7 @@ Run this checklist on a retail Steam Deck before publishing a release.
 
 ## Packaging
 
-- [ ] Verify `libflutter_deck_plugin.so` and `libsteam_api.so` are in `lib/`.
+- [ ] Verify `libdecked_out_plugin.so` and `libsteam_api.so` are in `lib/`.
 - [ ] Verify the selected Steam Linux Runtime has no missing dependencies.
 - [ ] Remove `steam_appid.txt` from the shipping depot.
 - [ ] Complete Valve's Steam Deck compatibility review separately; this SDK's

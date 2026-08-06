@@ -1,12 +1,12 @@
-name: flutter_deck_workspace
+name: decked_out_workspace
 publish_to: none
 
 environment:
   sdk: ^3.12.2
 
 workspace:
-  - packages/flutter_deck
-  - packages/flutter_deck_flame
-  - packages/flutter_deck_cli
+  - packages/decked_out
+  - packages/decked_out_flame
+  - packages/decked_out_cli
   - examples/deck_arena
 

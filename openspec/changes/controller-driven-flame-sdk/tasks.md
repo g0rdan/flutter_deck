@@ -1,6 +1,6 @@
 ## 1. Workspace And Prerequisites
 
-- [x] 1.1 Create the Dart/Flutter workspace with `flutter_deck`, `flutter_deck_flame`, and `flutter_deck_cli` packages plus the `deck_arena` example
+- [x] 1.1 Create the Dart/Flutter workspace with `decked_out`, `decked_out_flame`, and `decked_out_cli` packages plus the `deck_arena` example
 - [x] 1.2 Configure shared analysis, formatting, test commands, and continuous integration for all workspace packages
 - [x] 1.3 Document the supported Flutter, Flame, Linux toolchain, and Steamworks SDK compatibility matrix for the initial release
 - [ ] 1.4 Document external Steamworks SDK setup and resolve redistributable licensing requirements before publishing artifacts
@@ -11,7 +11,7 @@
 - [x] 2.2 Implement YAML parsing with source-located diagnostics for duplicate, missing, and invalid manifest values
 - [x] 2.3 Implement deterministic typed Dart action generation with a source digest
 - [x] 2.4 Implement deterministic Steam Input VDF generation from the same manifest model
-- [x] 2.5 Add `flutter_deck generate` and stale-output detection to the CLI
+- [x] 2.5 Add `decked_out generate` and stale-output detection to the CLI
 - [x] 2.6 Add parser, validation, determinism, and stale-output tests with valid and invalid manifest fixtures
 
 ## 3. Core Runtime And Mock Backend
