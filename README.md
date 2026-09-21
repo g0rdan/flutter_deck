@@ -14,7 +14,7 @@ Flutter UI, a Flame game-loop adapter, and Linux build tooling.
 | Target | Linux x64 / Steam Linux Runtime |
 | Steamworks SDK | Supplied by the developer; exact supported SDK revision pending hardware validation |
 
-The repository does not redistribute the Steamworks SDK. Obtain it through the
+The repository doesn't redistribute the Steamworks SDK. Obtain it through the
 Steamworks partner portal and set `STEAMWORKS_SDK` to the extracted `sdk`
 directory. Before publishing binaries or packages, the publisher must review
 the current Steamworks SDK agreement and Valve's redistributable-library rules.
